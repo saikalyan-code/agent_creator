@@ -1,0 +1,270 @@
+:root {
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: #0b1020;
+  color: #e8ecf7;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  border: 1px solid #263056;
+  background: #121a33;
+  color: #e8ecf7;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab.active {
+  border-color: #6ea8ff;
+  background: #16224a;
+}
+
+.card {
+  border: 1px solid #263056;
+  background: #121a33;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #2c3761;
+  background: #0b1020;
+  color: #e8ecf7;
+  padding: 10px;
+}
+
+textarea {
+  min-height: 140px;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid #6ea8ff;
+  background: #22407a;
+  color: #fff;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button.secondary {
+  border-color: #2c3761;
+  background: #121a33;
+}
+
+.flow {
+  height: 420px;
+  border-radius: 12px;
+  border: 1px solid #263056;
+  overflow: hidden;
+}
+
+.log {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-height: 360px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #263056;
+  background: #070b14;
+}
+
+.muted {
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  padding: 12px;
+  border: 1px solid #263056;
+  border-radius: 10px;
+  background: #0b1020;
+}
+
+.item h4 {
+  margin: 0 0 6px 0;
+}
+
+.item p {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 13px;
+}
+
+/* Agent tool picker: avoid global label { display:block } fighting checkbox rows */
+.tools-catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.tools-catalog-row {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.tools-catalog-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  align-self: start;
+  margin-top: 2px;
+}
+
+.tools-catalog-row .tools-catalog-label {
+  display: block;
+  margin-bottom: 0;
+  font-size: 13px;
+  opacity: 1;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.tools-catalog-row .tools-catalog-label strong {
+  font-weight: 600;
+}
+
+.tools-catalog-row .tools-catalog-desc {
+  display: block;
+  opacity: 0.75;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Run trace — transcript-style blocks */
+.timeline-wrap {
+  max-height: min(560px, 70vh);
+  overflow: auto;
+  padding-right: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #dfe6f7;
+}
+
+.timeline-meta {
+  font-size: 11px;
+  opacity: 0.45;
+  margin-top: 8px;
+}
+
+.tl-block {
+  margin-bottom: 6px;
+  padding-bottom: 12px;
+}
+
+.tl-block:last-child {
+  padding-bottom: 0;
+}
+
+.tl-label {
+  font-weight: 700;
+  color: #9ec5ff;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.tl-label-user {
+  color: #b8c9ff;
+}
+
+.tl-label-bot {
+  color: #7dffb3;
+}
+
+.tl-label-tool-call {
+  color: #ffd68a;
+}
+
+.tl-label-tool-result {
+  color: #9fe0c8;
+}
+
+.tl-label-system {
+  color: #c4b8ff;
+  opacity: 0.9;
+}
+
+.tl-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #e8ecf7;
+}
+
+.tl-sub {
+  font-size: 11px;
+  opacity: 0.55;
+  margin-bottom: 6px;
+}
+
+.tl-sep {
+  margin: 10px 0 0 0;
+  opacity: 0.35;
+  letter-spacing: 0.15em;
+  font-size: 11px;
+  user-select: none;
+}
+
+.tl-pre {
+  margin: 8px 0 0 0;
+  font-family: inherit;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #070c18;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #243052;
+  max-height: 280px;
+  overflow: auto;
+}

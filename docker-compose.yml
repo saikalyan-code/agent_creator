@@ -1,0 +1,21 @@
+services:
+  orchestrator:
+    build: .
+    ports:
+      - "8080:8000"
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: llama3.2:1b
+      BACKEND_PUBLIC_URL: http://127.0.0.1:8000
+      # Set in a `.env` file next to this compose file (Compose substitutes ${...}); see `.env.example`
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      DATABASE_URL: sqlite+aiosqlite:///./data/app.db
+    extra_hosts:
+      # Linux: maps host.docker.internal to host gateway
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Persist app DB + WAL across restarts
+      - orchestrator-data:/app/data
+
+volumes:
+  orchestrator-data:
